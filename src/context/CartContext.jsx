@@ -3,6 +3,7 @@ import { createContext, useEffect, useState } from "react";
 export const CartContext = createContext();
 
 export default function CartProvider({ children }) {
+  const [message, setMessage] = useState("");
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem("cart");
 
@@ -36,8 +37,25 @@ export default function CartProvider({ children }) {
         },
       ]);
     }
-  }
 
+    setMessage(`${product.name} added to cart successfully!`);
+
+    setTimeout(() => {
+      setMessage("");
+    }, 2000);
+  }
+  function increaseQuantity(id) {
+    setCart(
+      cart.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              quantity: item.quantity + 1,
+            }
+          : item,
+      ),
+    );
+  }
   function removeFromCart(id) {
     setCart(
       cart
@@ -55,7 +73,9 @@ export default function CartProvider({ children }) {
   function deleteFromCart(id) {
     setCart(cart.filter((item) => item.id !== id));
   }
-
+  function clearCart() {
+    setCart([]);
+  }
   return (
     <CartContext.Provider
       value={{
@@ -63,6 +83,9 @@ export default function CartProvider({ children }) {
         addToCart,
         removeFromCart,
         deleteFromCart,
+        message,
+        increaseQuantity,
+        clearCart,
       }}
     >
       {children}

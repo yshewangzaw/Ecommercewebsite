@@ -16,6 +16,9 @@ export default function Navbar() {
         <li className="cursor-pointer hover:text-blue-600 transition">
           <Link to="/products">Products</Link>
         </li>
+        <li className="cursor-pointer hover:text-blue-600 transition">
+          <Link to="/MyOrders">My Orders</Link>
+        </li>
 
         <li className="cursor-pointer hover:text-blue-600 transition">
           <Link to="/about">About</Link>

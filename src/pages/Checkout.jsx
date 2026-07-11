@@ -1,96 +1,146 @@
-import { useState, useContext } from "react";
+import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
-
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { OrderContext } from "../context/OrderContext";
 export default function Checkout() {
-  const { cart } = useContext(CartContext);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const { cart, clearCart } = useContext(CartContext);
+  const { addOrder } = useContext(OrderContext);
+  const navigate = useNavigate();
+  const total = cart.reduce(
+    (sum, product) => sum + product.price * product.quantity,
+    0,
+  );
+  function handleOrder() {
+    if (name.trim() === "") {
+      alert("Please enter your name");
+      return;
+    }
 
-  const [customer, setCustomer] = useState({
-    name: "",
-    email: "",
-    address: "",
-    phone: "",
-  });
+    if (phone.trim() === "") {
+      alert("Please enter your phone number");
+      return;
+    }
 
-  const total = cart.reduce((sum, product) => sum + product.price, 0);
+    if (address.trim() === "") {
+      alert("Please enter your address");
+      return;
+    }
 
-  function handleChange(e) {
-    setCustomer({
-      ...customer,
-      [e.target.name]: e.target.value,
-    });
+    if (cart.length === 0) {
+      alert("Your cart is empty");
+      return;
+    }
+    const order = {
+      id: Date.now(),
+      customer: {
+        name,
+        phone,
+        address,
+      },
+      products: cart,
+      total,
+      status: "Pending",
+      date: new Date().toLocaleDateString(),
+    };
+    addOrder(order);
+    clearCart();
+
+    navigate("/success");
   }
-
-  function placeOrder() {
-    console.log(customer);
-    console.log(cart);
-
-    alert("Order placed successfully");
-  }
-
   return (
-    <div className="max-w-4xl mx-auto p-5">
-      <h1 className="text-3xl font-bold mb-6">Checkout</h1>
+    <div className="max-w-5xl mx-auto px-4 py-10">
+      <h1 className="text-3xl font-bold mb-8">Checkout</h1>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 gap-8">
         {/* Customer Form */}
 
-        <div className="space-y-4">
+        <div className="border rounded-lg p-5">
+          <h2 className="text-xl font-bold mb-5">Customer Information</h2>
+
           <input
-            name="name"
+            type="text"
             placeholder="Full Name"
-            value={customer.name}
-            onChange={handleChange}
-            className="w-full border p-3 rounded"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="
+    w-full
+    border
+    rounded-lg
+    px-4
+    py-3
+    mb-4
+  "
           />
 
           <input
-            name="email"
-            placeholder="Email"
-            value={customer.email}
-            onChange={handleChange}
-            className="w-full border p-3 rounded"
-          />
-
-          <input
-            name="phone"
-            placeholder="Phone"
-            value={customer.phone}
-            onChange={handleChange}
-            className="w-full border p-3 rounded"
+            type="text"
+            placeholder="Phone Number"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="
+              w-full
+              border
+              rounded-lg
+              px-4
+              py-3
+              mb-4
+            "
           />
 
           <textarea
-            name="address"
             placeholder="Address"
-            value={customer.address}
-            onChange={handleChange}
-            className="w-full border p-3 rounded"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            className="
+    w-full
+    border
+    rounded-lg
+    px-4
+    py-3
+  "
           />
+          <button
+            onClick={handleOrder}
+            className="
+    mt-5
+    bg-green-600
+    text-white
+    px-8
+    py-3
+    rounded-lg
+    hover:bg-green-700
+  "
+          >
+            place order
+          </button>
         </div>
 
         {/* Order Summary */}
 
-        <div className="border p-5 rounded-lg">
-          <h2 className="text-xl font-bold mb-4">Order Summary</h2>
+        <div className="border rounded-lg p-5">
+          <h2 className="text-xl font-bold mb-5">Order Summary</h2>
 
-          {cart.map((product) => (
-            <div key={product.id} className="flex justify-between mb-3">
-              <span>{product.name}</span>
+          <div>
+            {cart.map((product) => (
+              <div key={product.id} className="border-b py-3">
+                <h3 className="font-bold">{product.name}</h3>
 
-              <span>{product.price} Birr</span>
-            </div>
-          ))}
+                <p>
+                  {product.price} Birr × {product.quantity}
+                </p>
 
-          <hr className="my-4" />
+                <p className="text-blue-600">
+                  Subtotal: {product.price * product.quantity} Birr
+                </p>
+              </div>
+            ))}
 
-          <h2 className="text-xl font-bold">Total: {total} Birr</h2>
-
-          <button
-            onClick={placeOrder}
-            className="bg-green-600 text-white px-6 py-3 rounded mt-5 w-full"
-          >
-            Place Order
-          </button>
+            <h2 className="text-2xl font-bold mt-5">Total: {total} Birr</h2>
+          </div>
         </div>
       </div>
     </div>

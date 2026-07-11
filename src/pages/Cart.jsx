@@ -2,48 +2,144 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { Link } from "react-router-dom";
 export default function Cart() {
-  const { cart, removeFromCart } = useContext(CartContext);
+  const { cart, removeFromCart, increaseQuantity, deleteFromCart } =
+    useContext(CartContext);
 
-  const total = cart.reduce((sum, product) => sum + product.price, 0);
-
+  const total = cart.reduce(
+    (sum, product) => sum + product.price * product.quantity,
+    0,
+  );
+  console.log(cart);
   return (
-    <div className="max-w-6xl mx-auto p-5">
-      <h1 className="text-3xl font-bold mb-6">Shopping Cart</h1>
+    <div className="max-w-5xl mx-auto px-4 py-10">
+      <h1 className="text-3xl font-bold mb-8">Shopping Cart</h1>
 
       {cart.length === 0 ? (
-        <p className="text-gray-600">Your cart is empty</p>
+        <div className="text-center py-10">
+          <p className="text-gray-600 text-lg">Your cart is empty</p>
+
+          <Link
+            to="/products"
+            className="inline-block mt-5 bg-blue-600 text-white px-6 py-3 rounded-lg"
+          >
+            Continue Shopping
+          </Link>
+        </div>
       ) : (
         <div>
           {cart.map((product) => (
             <div
               key={product.id}
-              className="flex flex-col md:flex-row justify-between items-center border p-4 mb-4 rounded-lg"
+              className="
+              flex 
+              flex-col 
+              md:flex-row 
+              gap-6
+              justify-between 
+              items-center
+              border
+              rounded-xl
+              p-5
+              mb-5
+              shadow-sm
+            "
             >
-              <div>
-                <h2 className="font-bold text-xl">{product.name}</h2>
+              {/* Product Information */}
 
-                <p>{product.price} Birr</p>
+              <div className="flex items-center gap-5">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="
+                  w-28
+                  h-28
+                  object-cover
+                  rounded-lg
+                "
+                />
+
+                <div>
+                  <h2 className="text-xl font-bold">{product.name}</h2>
+
+                  <p className="text-gray-600">Price: {product.price} Birr</p>
+
+                  {/* Quantity Control */}
+
+                  <div className="flex items-center gap-3 mt-3">
+                    <button
+                      onClick={() => removeFromCart(product.id)}
+                      className="
+                      bg-gray-200
+                      px-3
+                      py-1
+                      rounded
+                      hover:bg-gray-300
+                    "
+                    >
+                      -
+                    </button>
+
+                    <span className="font-bold">{product.quantity}</span>
+
+                    <button
+                      onClick={() => increaseQuantity(product.id)}
+                      className="
+                      bg-gray-200
+                      px-3
+                      py-1
+                      rounded
+                      hover:bg-gray-300
+                    "
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <p className="mt-3 font-semibold text-blue-600">
+                    Subtotal: {product.price * product.quantity} Birr
+                  </p>
+                </div>
               </div>
 
+              {/* Remove Button */}
+
               <button
-                onClick={() => removeFromCart(product.id)}
-                className="bg-red-500 text-white px-4 py-2 rounded mt-3 md:mt-0"
+                onClick={() => deleteFromCart(product.id)}
+                className="
+                bg-red-500
+                text-white
+                px-5
+                py-2
+                rounded-lg
+                hover:bg-red-600
+              "
               >
                 Remove
               </button>
             </div>
           ))}
 
-          <h2 className="text-2xl font-bold mt-5">Total: {total} Birr</h2>
+          {/* Cart Summary */}
 
-          <button className="bg-blue-600 text-white px-6 py-3 rounded mt-5">
+          <div className="border-t pt-5 mt-8">
+            <h2 className="text-2xl font-bold">Total: {total} Birr</h2>
+
             <Link
               to="/checkout"
-              className="bg-blue-600 text-white px-6 py-3 rounded mt-5 inline-block"
+              className="
+              inline-block
+              mt-5
+              bg-blue-600
+              text-white
+              px-8
+              py-3
+              rounded-lg
+              hover:bg-blue-700
+            "
             >
               Checkout
             </Link>
-          </button>
+          </div>
         </div>
       )}
     </div>
