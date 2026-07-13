@@ -1,28 +1,38 @@
+import product from "../assets/product.jpeg";
 import { Link } from "react-router-dom";
 
-export default function Success() {
+export default function Hero() {
   return (
-    <div className="max-w-xl mx-auto text-center py-20">
-      <h1 className="text-4xl font-bold text-green-600">Order Successful 🎉</h1>
+    <section className="grid md:grid-cols-2 gap-10 items-center p-10">
+      {/* Left Side */}
+      <div>
+        <h1 className="text-4xl md:text-5xl font-bold mb-5">
+          Discover Amazing Products
+        </h1>
 
-      <p className="text-gray-600 mt-5">
-        Thank you for your purchase. Your order has been received.
-      </p>
+        <p className="text-gray-600 mb-6">
+          Shop the latest fashion, electronics, furniture, and much more at the
+          best prices.
+        </p>
 
-      <Link
-        to="/products"
-        className="
-          inline-block
-          mt-8
-          bg-blue-600
-          text-white
-          px-6
-          py-3
-          rounded-lg
-        "
-      >
-        Continue Shopping
-      </Link>
-    </div>
+        <Link
+          to="/products"
+          className="
+            bg-blue-600
+            text-white
+            px-6
+            py-3
+            rounded-lg
+            hover:bg-blue-700
+            transition
+          "
+        >
+          Shop Now
+        </Link>
+      </div>
+
+      {/* Right Side */}
+      <img src={product} alt="Product" className="w-[450px]" />
+    </section>
   );
 }

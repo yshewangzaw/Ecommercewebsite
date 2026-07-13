@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import Home from "./pages/Home";
 import Products from "./pages/Products";
@@ -12,6 +13,13 @@ import { useContext } from "react";
 import { CartContext } from "./context/CartContext";
 import Success from "./pages/Success";
 import MyOrders from "./pages/MyOrders";
+// import Register from "./pages/Register";
+import Wishlist from "./pages/Wishlist";
+import Register from "./pages/Register";
+import Footer from "./components/Footer";
+import NotFound from "./pages/NotFound";
+import Contact from "./pages/contact";
+import About from "./pages/About";
 
 function App() {
   const { message } = useContext(CartContext);
@@ -26,6 +34,8 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
 
         <Route path="/products" element={<Products />} />
 
@@ -33,10 +43,29 @@ function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/products/:id" element={<ProductDetails />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route
+          path="/checkout"
+          element={
+            <ProtectedRoute>
+              <Checkout />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/success" element={<Success />} />
-        <Route path="/MyOrders" element={<MyOrders />} />
+        <Route
+          path="/MyOrders"
+          element={
+            <ProtectedRoute>
+              <MyOrders />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </>
   );
 }
